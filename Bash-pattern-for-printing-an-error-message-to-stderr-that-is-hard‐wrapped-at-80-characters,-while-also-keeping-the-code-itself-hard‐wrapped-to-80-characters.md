@@ -14,7 +14,6 @@ if true; then
 Error: Working directory is dirty. Stash or commit any changes. Then, run this
 command again.
 EOF
-  exit 1
 fi
 ```
 
