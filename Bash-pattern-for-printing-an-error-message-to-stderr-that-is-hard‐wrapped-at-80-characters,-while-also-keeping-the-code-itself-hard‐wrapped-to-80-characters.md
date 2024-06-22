@@ -20,3 +20,5 @@ fi
 The conditional (`if true`) obviously isn't needed, since it does nothing useful in terms of program flow, but it's shown here as an example of what this solution looks like when it appears at some level of indentation.
 
 In the end, the formatting of the error message in the source code is identical to its formatting on the console. Therefore, it's hard-wrapped in both places, and developers don't need to mess around with complex quoting and concatenation to do it.
+
+To print the message to stdout, just remove the `>&2` redirection on the second line.
