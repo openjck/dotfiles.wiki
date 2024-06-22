@@ -22,3 +22,16 @@ The conditional (`if true`) obviously isn't needed, since it does nothing useful
 In the end, the formatting of the error message in the source code is identical to its formatting on the console. Therefore, it's hard-wrapped in both places, and developers don't need to mess around with complex quoting and concatenation to do it.
 
 To print the message to stdout, just remove the `>&2` redirection on the second line.
+
+If you want the source code and the console message to be hard-wrapped at different widths, _where the length of the console message is shorter_ use `fold` instead of `cat`. Here's an example where the source code is hard-wrapped to 80 characters and the console message is hard-wrapped to 20 characters:
+
+```bash
+if true; then
+  >&2 fold --spaces --width 20 <<'EOF'
+Error: Working directory is dirty. Stash or commit any changes. Then, run this
+command again.
+EOF
+fi
+```
+
+If you want the console message to be hard-wrapped at a _larger_ width, you may need to use `sed` to remove linebreaks before folding. If you want the error message to be indented in code, you may need to use `tr`, `sed`, or some other solution to trim the the extra spaces that are printed.
