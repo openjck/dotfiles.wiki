@@ -1,1 +1,1 @@
-Welcome to the dotfiles wiki!
+This is the homepage. Use the navigation beside this page to access more interesting documentation.
