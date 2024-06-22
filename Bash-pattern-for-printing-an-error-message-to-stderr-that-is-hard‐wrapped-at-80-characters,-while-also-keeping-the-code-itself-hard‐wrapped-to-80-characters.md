@@ -29,7 +29,7 @@ To print the message to stdout, just remove the `>&2` redirection on the second 
 
 ### Hard-wrap the console message to a smaller width
 
-If you want the source code and the console message to be hard-wrapped at different widths, _where the length of the console message is shorter_ use `fold` instead of `cat`. Here's an example where the source code is hard-wrapped to 80 characters and the console message is hard-wrapped to 20 characters:
+To hard-wrap the console message to a smaller width than the source code, use `fold` instead of `cat`. Here's an example where the source code is hard-wrapped at 80 characters and the console message is hard-wrapped at 20 characters:
 
 ```bash
 if true; then
@@ -42,8 +42,8 @@ fi
 
 ### Hard-wrap the console message to a larger width
 
-If you want the console message to be hard-wrapped at a _larger_ width, you may need to use `sed` to remove linebreaks before folding.
+To hard-wrap the console message to a _larger_ width than the source code, you may need to use `sed` to remove linebreaks before folding.
 
 ### Keeping the message indented in source code
 
-If you want the error message to be indented in code, you may need to use `tr`, `sed`, or some other solution to trim the the extra spaces that are printed.
+To indent the message in source code (i.e., `    Error: Working...` instead of (`Error: Working...`), you may need to use `tr`, `sed`, or some other solution to trim the the extra spaces that are printed.
