@@ -45,10 +45,12 @@ fi
 To hard-wrap the console message to a _larger_ width than the source code, use fold combined with `\` at the end of each line to prevent the newline from being preserved, like this:
 
 ```bash
->&2 fold --spaces --width 100 <<EOF
+if true; then
+  >&2 fold --spaces --width 100 <<EOF
 Error: This is a message that is very very very very very very very very very \
 very very very very very very very very very very very very very very very long.
 EOF
+fi
 ```
 
 ### Printing a string that contains a variable
@@ -56,10 +58,12 @@ EOF
 To print a string that contains a variable, [as I do in mei](https://github.com/openjck/dotfiles/blob/993072e8011ed0556a5fd63dc4b472e4f288fcd2/bin/mei#L90-L93), omit the single quotes around `'EOF'` and use `fold` to ensure text wrapping takes the length of the variable into account, like this:
 
 ```bash
+if true; then
   >&2 fold --spaces <<EOF
 Error: There is already file named "${ARGS[DIRECTORY]}", so a directory named \
 "${ARGS[DIRECTORY]}" cannot be created.
 EOF
+fi
 ```
 
 ### Keeping the message indented in source code
