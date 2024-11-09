@@ -42,7 +42,7 @@ fi
 
 ### Hard-wrap the console message to a larger width
 
-To hard-wrap the console message to a _larger_ width than the source code, use fold combined with `\` at the end of each line to prevent the newline from being preserved, like this:
+To hard-wrap the console message to a _larger_ width than the source code, use fold combined with `\` at the end of each line to prevent newlines from being preserved, like this:
 
 ```bash
 if true; then
