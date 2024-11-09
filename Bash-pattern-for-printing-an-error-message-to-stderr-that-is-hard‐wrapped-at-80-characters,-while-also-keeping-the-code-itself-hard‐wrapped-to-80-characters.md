@@ -6,7 +6,7 @@ I've often struggled with the following question in Bash: How do I accomplish al
 
 I've run into this problem elsewhere, and I'm sure every language/framework has a different way of solving it. When you're a perfectionist like me (not always a good thing), you find strange dilemmas like this.
 
-I found a solution that works well in Bash. Here's an example, inspired by [the current version of _npm-audit-fix-and-push_](https://github.com/openjck/dotfiles/blob/c12e58c2db4edb98b2f03ca7d9912791e7330377/bin/npm-audit-fix-and-push):
+I found a solution that works well in Bash. Here's an example, inspired by [_npm-audit-fix-and-push_](https://github.com/openjck/dotfiles/blob/c12e58c2db4edb98b2f03ca7d9912791e7330377/bin/npm-audit-fix-and-push):
 
 ```bash
 if true; then
@@ -55,7 +55,7 @@ fi
 
 ### Printing a string that contains a variable
 
-To print a string that contains a variable, [as I do in mei](https://github.com/openjck/dotfiles/blob/993072e8011ed0556a5fd63dc4b472e4f288fcd2/bin/mei#L90-L93), omit the single quotes around `'EOF'` and use `fold` to ensure text wrapping takes the length of the variable into account, like this:
+To print a string that contains a variable, [as I do in _mei_](https://github.com/openjck/dotfiles/blob/993072e8011ed0556a5fd63dc4b472e4f288fcd2/bin/mei#L90-L93), omit the single quotes around `'EOF'` and use `fold` to ensure text wrapping takes the length of the variable into account, like this:
 
 ```bash
 if true; then
