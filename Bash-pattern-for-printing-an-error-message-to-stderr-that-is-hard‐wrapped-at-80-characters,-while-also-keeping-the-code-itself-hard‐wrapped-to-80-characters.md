@@ -55,7 +55,7 @@ fi
 
 ### Printing a string that contains a variable
 
-To print a string that contains a variable, [as I do in _mei_](https://github.com/openjck/dotfiles/blob/993072e8011ed0556a5fd63dc4b472e4f288fcd2/bin/mei#L90-L93), omit the single quotes around `'EOF'` and use `fold` to ensure text wrapping takes the length of the variable into account, like this:
+To print a string that contains a variable, as I once did [in _mei_](https://github.com/openjck/dotfiles/blob/993072e8011ed0556a5fd63dc4b472e4f288fcd2/bin/mei#L90-L93), omit the single quotes around `'EOF'` and use `fold` to ensure text wrapping takes the length of the variable into account, like this:
 
 ```bash
 if true; then
