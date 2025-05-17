@@ -1,4 +1,4 @@
-**tl;dr:** The following prints an error message to stderr that is hard-wrapped at 80 characters, with the source code also hard-wrapped wrapped at 80 characters. Variables can optionally be included in the message. To change the width of the printed message, just change `80` to something else. To print to stdout, just remove the `>&2`. The `if` statement can be removed; it's just there to give an example of what happens when this is done at a non-root indent level.
+**tl;dr:** The following prints an error message to stderr that is hard-wrapped at 80 characters, with the source code also hard-wrapped at 80 characters. Variables can optionally be included in the message. To change the width of the printed message, just change `80` to something else. To print to stdout, just remove the `>&2`. The `if` statement can be removed; it's just there to give an example of what happens when this is done at a non-root indent level.
 
 ```bash
 if true; then # This can be removed, along with "fi" below.
