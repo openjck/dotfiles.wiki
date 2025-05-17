@@ -1,3 +1,16 @@
+**tl;dr:** The following prints an error message to stderr that is hard-wrapped at 80 characters, with the source code also hard-wrapped wrapped at 80 characters. Variables can optionally be included in the message. To change the width of the printed message, just change `80` to something else. To print to stdout, just remove the `>&2`. The `if` statement can be removed; it's just there to give an example of what happens when this is done at a non-root indent level.
+
+```bash
+if true; then # This can be removed, along with "fi" below.
+  >&2 fold --spaces --width 80 <<EOF
+Error: There is already file named "${ARGS[DIRECTORY]}", so a directory named \
+"${ARGS[DIRECTORY]}" cannot be created.
+EOF
+fi
+```
+
+# More information
+
 I've often struggled with the following question in Bash: How do I accomplish all three of the following things at the same time?
 
 1. Print an error message to stderr.
@@ -9,7 +22,7 @@ I've run into this problem elsewhere, and I'm sure every language/framework has 
 I found a solution that works well in Bash. Here's an example, inspired by [_npm-audit-fix-and-push_](https://github.com/openjck/dotfiles/blob/c12e58c2db4edb98b2f03ca7d9912791e7330377/bin/npm-audit-fix-and-push):
 
 ```bash
-if true; then
+if true; then # This can be removed, along with "fi" below.
   >&2 cat <<'EOF'
 Error: Working directory is dirty. Stash or commit any changes. Then, run this
 command again.
@@ -32,7 +45,7 @@ To print the message to stdout, just remove the `>&2` redirection on the second 
 To hard-wrap the console message to a smaller width than the source code, use `fold` instead of `cat`. Here's an example where the source code is hard-wrapped at 80 characters and the console message is hard-wrapped at 20 characters:
 
 ```bash
-if true; then
+if true; then # This can be removed, along with "fi" below.
   >&2 fold --spaces --width 20 <<'EOF'
 Error: Working directory is dirty. Stash or commit any changes. Then, run this
 command again.
@@ -45,7 +58,7 @@ fi
 To hard-wrap the console message to a _larger_ width than the source code, use fold combined with `\` at the end of each line to prevent newlines from being preserved, like this:
 
 ```bash
-if true; then
+if true; then # This can be removed, along with "fi" below.
   >&2 fold --spaces --width 100 <<EOF
 Error: This is a message that is very very very very very very very very very \
 very very very very very very very very very very very very very very very long.
@@ -58,7 +71,7 @@ fi
 To print a string that contains a variable, [as I once did in _mei_](https://github.com/openjck/dotfiles/blob/993072e8011ed0556a5fd63dc4b472e4f288fcd2/bin/mei#L90-L93), omit the single quotes around `'EOF'` and use `fold` to ensure text wrapping takes the length of the variable into account. As in the previous example, be sure to include a backslash (`\`) at the end of every line. like this:
 
 ```bash
-if true; then
+if true; then # This can be removed, along with "fi" below.
   >&2 fold --spaces <<EOF
 Error: There is already file named "${ARGS[DIRECTORY]}", so a directory named \
 "${ARGS[DIRECTORY]}" cannot be created.
