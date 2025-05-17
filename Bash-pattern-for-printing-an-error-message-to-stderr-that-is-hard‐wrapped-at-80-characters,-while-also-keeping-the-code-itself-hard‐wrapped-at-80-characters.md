@@ -55,7 +55,7 @@ fi
 
 ### Printing a string that contains a variable
 
-To print a string that contains a variable, [as I once did in _mei_](https://github.com/openjck/dotfiles/blob/993072e8011ed0556a5fd63dc4b472e4f288fcd2/bin/mei#L90-L93), omit the single quotes around `'EOF'` and use `fold` to ensure text wrapping takes the length of the variable into account, like this:
+To print a string that contains a variable, [as I once did in _mei_](https://github.com/openjck/dotfiles/blob/993072e8011ed0556a5fd63dc4b472e4f288fcd2/bin/mei#L90-L93), omit the single quotes around `'EOF'` and use `fold` to ensure text wrapping takes the length of the variable into account. As in the previous example, be sure to include a backslash (`\`) at the end of every line. like this:
 
 ```bash
 if true; then
@@ -65,6 +65,8 @@ Error: There is already file named "${ARGS[DIRECTORY]}", so a directory named \
 EOF
 fi
 ```
+
+This solution works even if there are no variables being printed, so it's a pretty good approach in general, and if one uses it now, they won't need to modify it if they do end up printing variables in the future.
 
 ### Keeping the message indented in source code
 
