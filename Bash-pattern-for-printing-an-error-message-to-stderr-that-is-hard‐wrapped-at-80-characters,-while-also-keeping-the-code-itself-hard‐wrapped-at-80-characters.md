@@ -83,4 +83,4 @@ This solution works even if there are no variables being printed, so it's a pret
 
 ### Keeping the message indented in source code
 
-To indent the message in source code (i.e., `    Error: Working...` instead of (`Error: Working...`), you may need to use `tr`, `sed`, or some other solution to trim the the extra spaces that are printed.
+To indent the message in source code (i.e., `    Error: Working...` instead of (`Error: Working...`), you may need to use `tr`, `sed`, or some other solution to trim the the extra spaces that appear before the text.
