@@ -3,7 +3,7 @@
 ```bash
 if true; then # This can be removed, along with "fi" below.
   >&2 fold --spaces <<EOF
-Error: There is already file named "${ARGS[DIRECTORY]}", so a directory named \
+Error: There is already file named "${ARGS[DIRECTORY]}", so a directory named
 "${ARGS[DIRECTORY]}" cannot be created.
 EOF
 fi
